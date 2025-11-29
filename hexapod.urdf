@@ -1,0 +1,452 @@
+<?xml version="1.0"?>
+<robot name="simple_hexapod">
+  <!-- Base: cylinder 0.115 m diameter, 0.1 m height, 0.672 kg -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.672"/>
+      <inertia ixx="0.00111545" ixy="0" ixz="0" iyy="0.00111545" iyz="0" izz="0.0011109"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0575" length="0.1"/>
+      </geometry>
+      <material name="base_gray">
+        <color rgba="0.6 0.6 0.6 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0575" length="0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Leg templates (6 legs, evenly spaced every 60 deg) -->
+  <!-- Hip joints sit on the edge of the base at z = -0.035 m, axis vertical (yaw) with +/-45 deg range. -->
+  <!-- Femur: 0.05 m long box, 0.03 m tall, mass 0.011 kg. -->
+  <!-- Knee: horizontal pitch axis with 180 deg range; lower link is 0.075 m long, mass 0.026 kg. -->
+  <!-- Foot: small rounded end (sphere radius 0.003 m) attached to the lower link. -->
+
+  <!-- Leg 0 -->
+  <joint name="leg0_hip_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg0_femur"/>
+    <origin xyz="0.0575 0.0 -0.035" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.0" velocity="3.0"/>
+  </joint>
+  <link name="leg0_femur">
+    <inertial>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <mass value="0.011"/>
+      <inertia ixx="9.57e-07" ixy="0" ixz="0" iyy="3.1166666666666663e-06" iyz="0" izz="2.4236666666666668e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+      <material name="femur_red">
+        <color rgba="0.8 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="leg0_knee_pitch" type="revolute">
+    <parent link="leg0_femur"/>
+    <child link="leg0_shank"/>
+    <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="leg0_shank">
+    <inertial>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <mass value="0.026"/>
+      <inertia ixx="1.1786666666666666e-06" ixy="0" ixz="0" iyy="1.3054166666666666e-05" iyz="0" izz="1.24995e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+      <material name="shank_blue">
+        <color rgba="0.2 0.2 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+      <material name="foot_black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Leg 1 -->
+  <joint name="leg1_hip_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg1_femur"/>
+    <origin xyz="0.02875 0.0498 -0.035" rpy="0 0 1.0472"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.0" velocity="3.0"/>
+  </joint>
+  <link name="leg1_femur">
+    <inertial>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <mass value="0.011"/>
+      <inertia ixx="9.57e-07" ixy="0" ixz="0" iyy="3.1166666666666663e-06" iyz="0" izz="2.4236666666666668e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+      <material name="femur_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="leg1_knee_pitch" type="revolute">
+    <parent link="leg1_femur"/>
+    <child link="leg1_shank"/>
+    <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="leg1_shank">
+    <inertial>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <mass value="0.026"/>
+      <inertia ixx="1.1786666666666666e-06" ixy="0" ixz="0" iyy="1.3054166666666666e-05" iyz="0" izz="1.24995e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+      <material name="shank_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Leg 2 -->
+  <joint name="leg2_hip_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg2_femur"/>
+    <origin xyz="-0.02875 0.0498 -0.035" rpy="0 0 2.0944"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.0" velocity="3.0"/>
+  </joint>
+  <link name="leg2_femur">
+    <inertial>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <mass value="0.011"/>
+      <inertia ixx="9.57e-07" ixy="0" ixz="0" iyy="3.1166666666666663e-06" iyz="0" izz="2.4236666666666668e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+      <material name="femur_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="leg2_knee_pitch" type="revolute">
+    <parent link="leg2_femur"/>
+    <child link="leg2_shank"/>
+    <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="leg2_shank">
+    <inertial>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <mass value="0.026"/>
+      <inertia ixx="1.1786666666666666e-06" ixy="0" ixz="0" iyy="1.3054166666666666e-05" iyz="0" izz="1.24995e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+      <material name="shank_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Leg 3 -->
+  <joint name="leg3_hip_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg3_femur"/>
+    <origin xyz="-0.0575 0.0 -0.035" rpy="0 0 3.1416"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.0" velocity="3.0"/>
+  </joint>
+  <link name="leg3_femur">
+    <inertial>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <mass value="0.011"/>
+      <inertia ixx="9.57e-07" ixy="0" ixz="0" iyy="3.1166666666666663e-06" iyz="0" izz="2.4236666666666668e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+      <material name="femur_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="leg3_knee_pitch" type="revolute">
+    <parent link="leg3_femur"/>
+    <child link="leg3_shank"/>
+    <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="leg3_shank">
+    <inertial>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <mass value="0.026"/>
+      <inertia ixx="1.1786666666666666e-06" ixy="0" ixz="0" iyy="1.3054166666666666e-05" iyz="0" izz="1.24995e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+      <material name="shank_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Leg 4 -->
+  <joint name="leg4_hip_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg4_femur"/>
+    <origin xyz="-0.02875 -0.0498 -0.035" rpy="0 0 4.1888"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.0" velocity="3.0"/>
+  </joint>
+  <link name="leg4_femur">
+    <inertial>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <mass value="0.011"/>
+      <inertia ixx="9.57e-07" ixy="0" ixz="0" iyy="3.1166666666666663e-06" iyz="0" izz="2.4236666666666668e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+      <material name="femur_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="leg4_knee_pitch" type="revolute">
+    <parent link="leg4_femur"/>
+    <child link="leg4_shank"/>
+    <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="leg4_shank">
+    <inertial>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <mass value="0.026"/>
+      <inertia ixx="1.1786666666666666e-06" ixy="0" ixz="0" iyy="1.3054166666666666e-05" iyz="0" izz="1.24995e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+      <material name="shank_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Leg 5 -->
+  <joint name="leg5_hip_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg5_femur"/>
+    <origin xyz="0.02875 -0.0498 -0.035" rpy="0 0 5.236"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.785398" upper="0.785398" effort="2.0" velocity="3.0"/>
+  </joint>
+  <link name="leg5_femur">
+    <inertial>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <mass value="0.011"/>
+      <inertia ixx="9.57e-07" ixy="0" ixz="0" iyy="3.1166666666666663e-06" iyz="0" izz="2.4236666666666668e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+      <material name="femur_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.012 0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="leg5_knee_pitch" type="revolute">
+    <parent link="leg5_femur"/>
+    <child link="leg5_shank"/>
+    <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="leg5_shank">
+    <inertial>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <mass value="0.026"/>
+      <inertia ixx="1.1786666666666666e-06" ixy="0" ixz="0" iyy="1.3054166666666666e-05" iyz="0" izz="1.24995e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+      <material name="shank_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0375 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.075 0.012 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.003"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>
